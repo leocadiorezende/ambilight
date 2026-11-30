@@ -201,5 +201,5 @@
     };
   };
 
-  window.Ambi = { scenes, createPlayer, createFollower, NT, NS };
+  Object.assign((window.Ambi = window.Ambi || {}), { scenes, createPlayer, createFollower, NT, NS });
 })();

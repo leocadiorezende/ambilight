@@ -5,10 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Projeto Ambilight · Sala de Cinema</title>
   <meta name="description" content="Projeto completo de ambilight para sala de cinema: arquitetura do sinal, zonas de luz, elétrica, obra, lista de compras e passo a passo.">
+  <meta name="theme-color" content="#05060a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1' y1='0' y2='1'%3E%3Cstop offset='0' stop-color='%2300e5ff'/%3E%3Cstop offset='.5' stop-color='%237c4dff'/%3E%3Cstop offset='1' stop-color='%23ff3d81'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='5' width='28' height='22' rx='4' fill='url(%23g)'/%3E%3Crect x='7' y='10' width='18' height='12' rx='1.5' fill='%2305060a'/%3E%3C/svg%3E">
+  <script src="assets/js/state.js?v=202611302200"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=202611271945">
+  <link rel="stylesheet" href="assets/css/style.css?v=202611302200">
 </head>
 <body>
   <div class="bg-grid" aria-hidden="true"></div>
@@ -16,7 +19,7 @@
 
   <header class="topbar">
     <a href="#inicio" class="brand"><span class="brand-dot"></span>AMBILIGHT<span class="brand-sub">/sala</span></a>
-    <button class="menu-btn" id="menu-btn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <button class="menu-btn" id="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
     <nav id="nav">
       <a href="#visao">Visão geral</a>
       <a href="#simulador">Simulador</a>
@@ -34,20 +37,28 @@
     </nav>
   </header>
 
+  <!-- seletor geral: com rack ou sem rack (vale para o site inteiro) -->
+  <div class="rack-switch" role="group" aria-label="Versão mostrada no site">
+    <span class="rs-label">Ver o projeto</span>
+    <button type="button" data-rack-set="com">Com rack</button>
+    <button type="button" data-rack-set="sem">Sem rack</button>
+  </div>
+
   <!-- HERO -->
   <section id="inicio" class="hero">
     <div class="hero-text reveal">
       <p class="eyebrow">Projeto de imersão · TV OLED 55" · 2026</p>
       <h1>Ambilight de cinema<br><span class="grad">em sincronia com cada quadro</span></h1>
-      <p class="lead">Projeto completo para transformar a parede da TV em uma extensão da imagem: luz atrás da TV, colunas laterais, luz indireta no teto e embaixo do rack, tudo copiando a imagem em tempo real, sem perder qualidade de vídeo.</p>
+      <p class="lead">Projeto completo para transformar a parede da TV numa extensão da imagem: luz atrás da TV e um quadro de ripas nos quatro cantos da parede, tudo copiando a imagem em tempo real, sem perder qualidade de vídeo. A luz é sempre rebatida na parede: o LED nunca aparece e nada reflete na tela.</p>
       <div class="hero-stats">
         <div><strong data-count="1120">0</strong><span>LEDs endereçáveis</span></div>
         <div><strong data-count="4">0</strong><span>bordas da parede com luz</span></div>
         <div><strong data-count="60">0</strong><span>quadros por segundo</span></div>
       </div>
       <div class="hero-cta">
-        <a class="btn primary" href="#compras">Lista de compras</a>
-        <a class="btn ghost" href="#passos">Passo a passo</a>
+        <a class="btn primary" href="#simulador">Ver como fica a sala</a>
+        <a class="btn ghost" href="#compras">Lista de compras</a>
+        <a class="btn ghost" href="#pendencias">O que falta decidir</a>
       </div>
     </div>
     <div class="hero-demo reveal">
@@ -87,8 +98,8 @@
       </article>
       <article class="card reveal">
         <div class="icon">🌌</div>
-        <h3>Imersão real</h3>
-        <p>Cinco zonas de luz na parede da TV, somadas ao som da soundbar JBL Bar 5.1 com subwoofer, que fica no rack embaixo da TV.</p>
+        <h3>Imersão sem reflexo</h3>
+        <p>A luz fica só na parede da TV: halo atrás da TV e quadro de ripas nos 4 cantos. Nada no teto, nas laterais ou atrás do sofá, então nada reflete na tela. O som vem da JBL Bar 5.1 com subwoofer.</p>
       </article>
     </div>
 
@@ -103,9 +114,11 @@
           <tr><td>Processamento</td><td>Raspberry Pi 5 + HyperHDR</td><td>Software livre, feito para ambilight com captura HDMI, com correção de HDR e baixa latência.</td></tr>
           <tr><td>Controle das fitas</td><td>1 controlador WLED com Ethernet e 4 saídas</td><td>Um único dispositivo de saída no HyperHDR, com saídas em paralelo para manter 60 quadros por segundo.</td></tr>
           <tr><td>Fitas</td><td>WS2815 12 V, 60 LEDs/m</td><td>Cada LED é controlado individualmente, a tensão de 12 V reduz a queda de tensão e a linha de dados reserva continua funcionando se um LED falhar.</td></tr>
-          <tr><td>Rede</td><td>Switch gigabit local no rack, ligado ao Deco X60 da sala (sem fio)</td><td>Não haverá cabo do roteador até a sala. O switch mantém o tráfego das luzes local.</td></tr>
-          <tr><td>Luz do teto</td><td>Moldura de poliestireno para luz indireta (no lugar de sanca de gesso)</td><td>Efeito parecido com sanca, custo bem menor e instalação simples, colada e pintada.</td></tr>
-          <tr><td>Áudio</td><td>TV (eARC) → soundbar (ARC) por HDMI</td><td>A soundbar fica no rack, embaixo da TV, e recebe só o som. Assim ela não interfere no HDR.</td></tr>
+          <tr><td>Rede</td><td>Switch gigabit local junto aos aparelhos, ligado ao Deco X60 da sala (sem fio)</td><td>Não haverá cabo do roteador até a sala. O switch mantém o tráfego das luzes local.</td></tr>
+          <tr><td>Luz na parede</td><td>Versão "Parede da TV": halo atrás da TV + quadro de tábuas de 11 cm nos 4 cantos da parede da TV, a 5 cm dela</td><td>Só luz rebatida: a fita fica atrás da tábua e não aparece do sofá nem da porta. Sem luz no teto, nas laterais ou atrás do sofá, que refletiriam na tela.</td></tr>
+          <tr><td>Lâmpadas inteligentes</td><td>Descartadas (Hue, WiZ, AmbiScape)</td><td>Atrasam cerca de 0,5 s em relação à imagem. As fitas com WLED reagem em 1 a 2 quadros.</td></tr>
+          <tr><td>Rack</td><td>Duas opções em aberto: com rack ou sem rack</td><td>Use o botão "Ver o projeto" no canto da tela: o site inteiro muda para a opção escolhida.</td></tr>
+          <tr><td>Áudio</td><td>TV (eARC) → soundbar (ARC) por HDMI</td><td>A soundbar recebe só o som e não interfere no HDR. Com rack, ela fica em cima do rack; sem rack, na parede, uns 12 cm abaixo da TV.</td></tr>
         </tbody>
       </table>
     </div>
@@ -158,7 +171,7 @@
             <input type="range" id="sim-extra" min="0" max="100" value="60">
           </label>
           <label class="sim-check"><input type="checkbox" id="sim-slow"> Simular lâmpada inteligente ou kit barato (atraso de ~0,5 s)</label>
-          <label class="sim-check"><input type="checkbox" id="sim-rack" checked> Com rack (desmarque para ver sem rack)</label>
+          <label class="sim-check"><input type="checkbox" id="sim-rack" class="rack-check" checked> Com rack (desmarque para ver sem rack)</label>
         </div>
 
         <div class="sim-group">
@@ -242,7 +255,7 @@
         <div class="sim-group">
           <label class="sim-check"><input type="checkbox" id="r3-strips"> Mostrar onde ficam as fitas (raio-X)</label>
           <label class="sim-check"><input type="checkbox" id="r3-door"> Abrir a porta</label>
-          <label class="sim-check"><input type="checkbox" id="r3-rack" checked> Com rack (desmarque para ver sem rack, com a soundbar na parede)</label>
+          <label class="sim-check"><input type="checkbox" id="r3-rack" class="rack-check" checked> Com rack (desmarque para ver sem rack, com a soundbar na parede)</label>
           <label class="sim-check"><input type="checkbox" id="r3-slow"> Simular lâmpada inteligente (atraso de ~0,5 s)</label>
           <label class="sim-range">Brilho das camadas extras <output id="r3-extra-out">60%</output>
             <input type="range" id="r3-extra" min="0" max="100" value="60">
@@ -274,10 +287,10 @@
       <table class="table">
         <thead><tr><th>Opção</th><th>Onde fica cada coisa</th><th>Luz de baixo</th><th>Prós</th><th>Contras</th></tr></thead>
         <tbody>
-          <tr><td><b>A · Com rack</b> (o atual, 2,20 m)</td><td>Tudo dentro do rack, com as fontes no fundo e ventilação. Soundbar em cima do rack, subwoofer ao lado. Os cabos sobem pela parede até a TV.</td><td>O rodapé de luz para nas pontas do rack. Embaixo do rack, a fita no recuo da base ilumina o chão.</td><td>Não precisa de obra para guardar nada. Fácil de mexer nos aparelhos.</td><td>A luz de baixo fica dividida em três pedaços. O rack aparece na parede.</td></tr>
-          <tr><td><b>B · Sem rack, nicho atrás da TV</b></td><td>Caixa embutida na parede atrás da TV (uns 40 × 30 × 8 cm, ventilada) com Fire TV, Pi, captura, splitter, switches, controlador e fontes. PS5 numa prateleira estreita ou num móvel pequeno numa parede lateral. Soundbar num suporte preso ao suporte da TV. Subwoofer num canto perto do sofá.</td><td>Rodapé de luz inteiro, de ponta a ponta.</td><td>Parede mais limpa: só a TV, a soundbar e o quadro de luz.</td><td>Precisa de obra para o nicho. Mexer nos aparelhos exige tirar a TV do suporte, ou deixar uma tampa.</td></tr>
-          <tr><td><b>C · Sem rack, móvel pequeno na lateral</b></td><td>Um móvel baixo ou aparador numa parede lateral guarda tudo, inclusive o PS5. Os cabos HDMI vão por eletroduto no chão ou na parede até a TV. Soundbar no suporte da TV.</td><td>Rodapé de luz inteiro.</td><td>Sem nicho na parede. Fácil de mexer nos aparelhos.</td><td>Precisa de cabos HDMI mais longos e de uma passagem para eles. O móvel ocupa espaço na lateral.</td></tr>
-          <tr><td><b>D · Sem rack, equipamentos em outro cômodo</b></td><td>Tudo num armário de outro cômodo, com cabos HDMI de fibra até a TV. Na sala ficam só a TV, a soundbar e o subwoofer.</td><td>Rodapé de luz inteiro.</td><td>A sala fica sem nenhum aparelho à vista.</td><td>A obra é maior (eletroduto até o outro cômodo). O controle do PS5 pode perder alcance através da parede.</td></tr>
+          <tr class="opt-com"><td><b>A · Com rack</b> (o atual, 2,20 m)</td><td>Tudo dentro do rack, com as fontes no fundo e ventilação. Soundbar em cima do rack, subwoofer ao lado. Os cabos sobem pela parede até a TV.</td><td>O rodapé de luz para nas pontas do rack. Embaixo do rack, a fita no recuo da base ilumina o chão.</td><td>Não precisa de obra para guardar nada. Fácil de mexer nos aparelhos.</td><td>A luz de baixo fica dividida em três pedaços. O rack aparece na parede.</td></tr>
+          <tr class="opt-sem"><td><b>B · Sem rack, nicho atrás da TV</b></td><td>Caixa embutida na parede atrás da TV (uns 40 × 30 × 8 cm, ventilada) com Fire TV, Pi, captura, splitter, switches, controlador e fontes. PS5 numa prateleira estreita ou num móvel pequeno numa parede lateral. Soundbar num suporte preso ao suporte da TV. Subwoofer num canto perto do sofá.</td><td>Rodapé de luz inteiro, de ponta a ponta.</td><td>Parede mais limpa: só a TV, a soundbar e o quadro de luz.</td><td>Precisa de obra para o nicho. Mexer nos aparelhos exige tirar a TV do suporte, ou deixar uma tampa.</td></tr>
+          <tr class="opt-sem"><td><b>C · Sem rack, móvel pequeno na lateral</b></td><td>Um móvel baixo ou aparador numa parede lateral guarda tudo, inclusive o PS5. Os cabos HDMI vão por eletroduto no chão ou na parede até a TV. Soundbar no suporte da TV.</td><td>Rodapé de luz inteiro.</td><td>Sem nicho na parede. Fácil de mexer nos aparelhos.</td><td>Precisa de cabos HDMI mais longos e de uma passagem para eles. O móvel ocupa espaço na lateral.</td></tr>
+          <tr class="opt-sem"><td><b>D · Sem rack, equipamentos em outro cômodo</b></td><td>Tudo num armário de outro cômodo, com cabos HDMI de fibra até a TV. Na sala ficam só a TV, a soundbar e o subwoofer.</td><td>Rodapé de luz inteiro.</td><td>A sala fica sem nenhum aparelho à vista.</td><td>A obra é maior (eletroduto até o outro cômodo). O controle do PS5 pode perder alcance através da parede.</td></tr>
         </tbody>
       </table>
     </div>
@@ -426,7 +439,7 @@
           <li><span>TV → encosto do sofá</span><strong>2,50 m</strong></li>
           <li><span>Olhos → tela (estimado)</span><strong>~2,35 m</strong></li>
           <li><span>Cor da parede</span><strong>Branca</strong></li>
-          <li><span>Rack de chão</span><strong>2,20 × 0,37 m, 46 cm de altura, centralizado</strong></li>
+          <li><span>Rack de chão (opcional)</span><strong>2,20 × 0,37 m, 46 cm de altura, centralizado</strong></li>
           <li><span>Sofá</span><strong>Encostado na parede do fundo, de ponta a ponta</strong></li>
           <li><span>Porta</span><strong>Parede direita, a 10 cm do canto da TV</strong></li>
           <li><span>Janelas</span><strong>Parede esquerda e parede atrás do sofá</strong></li>
@@ -434,7 +447,7 @@
           <li><span>Painel de madeira da parede</span><strong>Removido</strong></li>
         </ul>
         <div class="note">
-          <strong>Por que a parede branca é ideal:</strong> o branco reflete a luz sem mudar a cor. A madeira do painel atual deixaria tudo alaranjado, por isso a remoção ajuda bastante. A parede da TV não tem janela nem porta, então as duas colunas de luz cabem sem conflito.
+          <strong>Por que a parede branca é ideal:</strong> o branco reflete a luz sem mudar a cor. A madeira do painel atual deixaria tudo alaranjado, por isso a remoção ajuda bastante. A parede da TV não tem janela nem porta, então o quadro de ripas corre pelas quatro bordas sem interrupção.
         </div>
       </div>
 
@@ -467,31 +480,49 @@
     </div>
 
     <div class="reveal tip-row">
-      <div class="tip"><strong>Altura da TV:</strong> o centro da tela deve ficar próximo da altura dos olhos sentado, em torno de <b>1,05 m a 1,10 m do chão</b>. Com o rack de 46 cm e a soundbar em cima (~6 cm), a borda de baixo da TV fica a ~70–75 cm do chão, uns 20 cm acima da soundbar. TV alta demais cansa o pescoço.</div>
+      <div class="tip"><strong>Altura da TV:</strong> o centro da tela deve ficar próximo da altura dos olhos sentado, em torno de <b>1,05 m a 1,10 m do chão</b>. <span class="only-com">Com o rack de 46 cm e a soundbar em cima (~6 cm), a borda de baixo da TV fica a ~70–75 cm do chão, uns 20 cm acima da soundbar.</span><span class="only-sem">Sem rack, a soundbar fica presa na parede uns 12 cm abaixo da TV, e a borda de baixo da TV fica a ~70–75 cm do chão.</span> TV alta demais cansa o pescoço.</div>
       <div class="tip"><strong>Afastamento da parede:</strong> use suporte fixo com <b>5 a 8 cm</b> de afastamento. Com a TV colada na parede, a luz não tem espaço para espalhar e aparecem pontos de luz.</div>
     </div>
 
     <div class="plan reveal">
-      <h3>Planta baixa</h3>
+      <div class="plan-head">
+        <h3>Planta baixa</h3>
+        <div class="filters">
+          <button class="chip" data-rack-set="com">Com rack</button>
+          <button class="chip" data-rack-set="sem">Sem rack</button>
+        </div>
+      </div>
+      <div class="plan-wrap">
       <svg viewBox="0 0 590 360" class="plan-svg" role="img" aria-label="Planta baixa da sala, 5,00 por 3,00 metros">
         <!-- escala: 100 px = 1 m; sala em (30,30) -->
         <rect x="30" y="30" width="500" height="300" class="p-room"/>
-        <!-- moldura do teto ao longo da parede 1 -->
-        <line x1="30" y1="34" x2="530" y2="34" class="p-moldura"/>
-        <!-- colunas -->
-        <circle cx="170" cy="32" r="5" class="p-col"/>
-        <circle cx="390" cy="32" r="5" class="p-col"/>
-        <!-- rack e TV -->
-        <rect x="170" y="32" width="220" height="37" class="p-rack"/>
-        <text x="280" y="48" class="p-t">rack 2,20 × 0,37 m</text>
-        <rect x="230" y="56" width="100" height="8" rx="2" class="p-sb"/>
+        <!-- luz do quadro de ripas na parede da TV -->
+        <line x1="32" y1="33" x2="528" y2="33" class="p-light"/>
+        <!-- com rack: rack, soundbar em cima e subwoofer ao lado -->
+        <g class="only-com">
+          <rect x="170" y="32" width="220" height="37" class="p-rack"/>
+          <rect x="230" y="56" width="100" height="8" rx="2" class="p-sb"/>
+          <rect x="128" y="40" width="30" height="30" rx="3" class="p-sub"/>
+          <text x="143" y="58" class="p-t">sub</text>
+          <text x="280" y="49" class="p-t">rack 2,20 × 0,37 m</text>
+        </g>
+        <!-- sem rack: soundbar na parede e subwoofer perto do sofá -->
+        <g class="only-sem">
+          <rect x="229" y="34" width="102" height="9" rx="2" class="p-sb"/>
+          <text x="280" y="58" class="p-t">soundbar na parede, 12 cm abaixo da TV</text>
+          <rect x="48" y="180" width="30" height="30" rx="3" class="p-sub"/>
+          <text x="63" y="198" class="p-t">sub</text>
+        </g>
+        <!-- tábuas do quadro, a 5 cm da parede da TV -->
+        <line x1="32" y1="37.5" x2="528" y2="37.5" class="p-ripa"/>
+        <text x="40" y="104" class="p-t left">ripas a 5 cm da parede da TV</text>
         <rect id="p-tv" x="219" y="26" width="122" height="5" class="p-tv"/>
         <text id="p-tv-label" x="280" y="20" class="p-t tv">TV 55"</text>
         <!-- porta (parede 2) -->
         <line x1="530" y1="40" x2="530" y2="134" class="p-gap"/>
         <path d="M530 44 L450 44 A80 80 0 0 0 530 124" class="p-door"/>
-        <text x="478" y="152" class="p-t">porta 94 cm</text>
-        <text x="478" y="166" class="p-t">abre para a parede da TV</text>
+        <text x="522" y="152" class="p-t right">porta 94 cm</text>
+        <text x="522" y="166" class="p-t right">abre para a parede da TV</text>
         <!-- janela parede 4 -->
         <line x1="30" y1="138" x2="30" y2="288" class="p-window"/>
         <text x="44" y="230" class="p-t left">janela 1,50 m</text>
@@ -517,11 +548,13 @@
         <line x1="300" y1="31" x2="300" y2="280" class="p-cota soft"/>
         <text x="306" y="170" class="p-t left">2,50 m</text>
       </svg>
+      </div>
+      <p class="scroll-hint">↔ Arraste o desenho para o lado para ver tudo.</p>
       <div class="legend">
-        <span><i class="lg light"></i>Colunas</span>
+        <span><i class="lg light"></i>Quadro de ripas (luz na parede da TV)</span>
         <span><i class="lg video"></i>Janelas</span>
-        <span><i class="lg audio"></i>Soundbar (no rack)</span>
-        <span><i class="lg capture"></i>Moldura do teto e linhas de visão</span>
+        <span><i class="lg audio"></i>Soundbar</span>
+        <span><i class="lg capture"></i>Linhas de visão</span>
       </div>
       <div class="warn" style="margin-top:1rem">
         <strong>As duas janelas precisam de cortina blackout.</strong> A janela atrás do sofá fica de frente para a TV, e a tela do OLED reflete a luz que entra por ela. A janela da parede esquerda ilumina a parede da TV de lado e reduz o efeito do ambilight. Com as duas fechadas, a sala fica escura de verdade.
@@ -565,11 +598,12 @@
         <g class="node"><rect x="800" y="180" width="150" height="55" rx="10"/><text x="875" y="205">JBL Bar 5.1</text><text x="875" y="222" class="sub">som via HDMI ARC</text></g>
         <g class="node"><rect x="520" y="210" width="140" height="45" rx="10"/><text x="590" y="230">Captura USB</text><text x="590" y="246" class="sub">MS2130 · 1080p</text></g>
         <g class="node hl"><rect x="520" y="300" width="140" height="55" rx="10"/><text x="590" y="323">Raspberry Pi 5</text><text x="590" y="340" class="sub">HyperHDR</text></g>
-        <g class="node"><rect x="340" y="302" width="140" height="50" rx="10"/><text x="410" y="325">Switch de rede</text><text x="410" y="341" class="sub">gigabit · rack</text></g>
+        <g class="node"><rect x="340" y="302" width="140" height="50" rx="10"/><text x="410" y="325">Switch de rede</text><text x="410" y="341" class="sub">gigabit · local</text></g>
         <g class="node"><rect x="160" y="302" width="140" height="50" rx="10"/><text x="230" y="325">Controlador WLED</text><text x="230" y="341" class="sub">Ethernet · 4 saídas</text></g>
-        <g class="node led"><rect x="10" y="287" width="130" height="80" rx="10"/><text x="75" y="315">5 zonas de LED</text><text x="75" y="333" class="sub">TV · colunas</text><text x="75" y="349" class="sub">teto · rack</text></g>
+        <g class="node led"><rect x="10" y="287" width="130" height="80" rx="10"/><text x="75" y="315">Fitas de LED</text><text x="75" y="333" class="sub">TV · quadro de ripas</text><text x="75" y="349" class="sub">rack (se houver)</text></g>
         <g class="node"><rect x="340" y="400" width="140" height="45" rx="10"/><text x="410" y="420">Deco X60 (sala)</text><text x="410" y="436" class="sub">só internet · sem fio</text></g>
       </svg>
+      <p class="scroll-hint">↔ Arraste o desenho para o lado para ver tudo.</p>
       <div class="legend">
         <span><i class="lg video"></i>Vídeo (HDMI)</span>
         <span><i class="lg capture"></i>Cópia para captura</span>
@@ -588,12 +622,12 @@
       <article class="card reveal">
         <h3>Áudio</h3>
         <p>O som vai junto com a imagem até a TV. A TV repassa o som pela porta <b>HDMI eARC</b> para a porta <b>HDMI ARC</b> da JBL Bar 5.1 Surround. Pelo ARC passam Dolby Digital 5.1 ou PCM em 2 canais. O passo a passo está no guia de áudio da seção Software.</p>
-        <p class="muted small">Stremio: arquivos com áudio DTS podem ficar sem som. A solução está no passo a passo, fase 7.</p>
+        <p class="muted small">Stremio: arquivos com áudio DTS ou TrueHD podem ficar sem som se o passthrough estiver errado. A solução está no <a href="#audio">guia de áudio</a>.</p>
       </article>
       <article class="card reveal">
         <h3>Luz</h3>
-        <p>O <b>HyperHDR</b> lê as bordas de cada quadro e envia as cores pelo protocolo DDP via Ethernet ao <b>controlador WLED</b>, que acende as 5 zonas. O atraso fica na casa de poucos quadros, imperceptível na prática.</p>
-        <p class="muted small">Tudo isso acontece dentro do switch do rack. O Deco da sala, ligado sem fio, só leva a internet.</p>
+        <p>O <b>HyperHDR</b> lê as bordas de cada quadro e envia as cores pelo protocolo DDP via Ethernet ao <b>controlador WLED</b>, que acende a fita da TV e o quadro de ripas. O atraso fica na casa de poucos quadros, imperceptível na prática.</p>
+        <p class="muted small">Tudo isso passa pelo switch de rede que fica junto aos aparelhos (<span class="only-com">dentro do rack</span><span class="only-sem">no nicho ou no móvel</span>). O Deco da sala, ligado sem fio, só leva a internet.</p>
       </article>
     </div>
   </section>
@@ -607,12 +641,12 @@
     </div>
 
     <div class="filters reveal" id="zone-rack" style="margin-bottom:1rem">
-      <button class="chip active" data-r="com">Com rack</button>
-      <button class="chip" data-r="sem">Sem rack</button>
+      <button class="chip" data-rack-set="com">Com rack</button>
+      <button class="chip" data-rack-set="sem">Sem rack</button>
     </div>
 
     <div class="zones reveal">
-      <svg viewBox="0 0 500 280" class="wall-svg with-rack" id="wall-svg" role="img" aria-label="Vista frontal da parede com as zonas de luz">
+      <svg viewBox="0 0 500 280" class="wall-svg" id="wall-svg" role="img" aria-label="Vista frontal da parede com as zonas de luz">
         <defs>
           <filter id="blur"><feGaussianBlur stdDeviation="6"/></filter>
           <linearGradient id="qTop" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff3d81" stop-opacity=".85"/><stop offset="1" stop-color="#ff3d81" stop-opacity="0"/></linearGradient>
@@ -627,15 +661,15 @@
           <rect x="0" y="11" width="500" height="100" fill="url(#qTop)" class="q-glow"/>
           <rect x="11" y="0" width="100" height="280" fill="url(#qLeft)" class="q-glow"/>
           <rect x="389" y="0" width="100" height="280" fill="url(#qRight)" class="q-glow"/>
-          <rect x="0" y="169" width="140" height="100" fill="url(#qBot)" class="q-glow"/>
-          <rect x="360" y="169" width="140" height="100" fill="url(#qBot)" class="q-glow"/>
-          <rect x="140" y="169" width="220" height="100" fill="url(#qBot)" class="q-glow only-sem"/>
+          <rect x="0" y="169" width="140" height="100" fill="url(#qBot)" class="q-glow only-com"/>
+          <rect x="360" y="169" width="140" height="100" fill="url(#qBot)" class="q-glow only-com"/>
+          <rect x="0" y="169" width="500" height="100" fill="url(#qBot)" class="q-glow only-sem"/>
           <rect x="0" y="0" width="500" height="11" class="ripa"/>
           <rect x="0" y="0" width="11" height="280" class="ripa"/>
           <rect x="489" y="0" width="11" height="280" class="ripa"/>
-          <rect x="0" y="269" width="140" height="11" class="ripa"/>
-          <rect x="360" y="269" width="140" height="11" class="ripa"/>
-          <rect x="140" y="269" width="220" height="11" class="ripa only-sem"/>
+          <rect x="0" y="269" width="140" height="11" class="ripa only-com"/>
+          <rect x="360" y="269" width="140" height="11" class="ripa only-com"/>
+          <rect x="0" y="269" width="500" height="11" class="ripa only-sem"/>
         </g>
         <!-- TV: 1,22 × 0,69 m, centro a 1,10 m do chão -->
         <g class="zone" data-zone="tv">
@@ -671,10 +705,10 @@
         <tbody>
           <tr><td>1 · Atrás da TV</td><td><span id="zt-tv-len">~3,52 m</span> (perímetro, a 3–4 cm da borda)</td><td id="zt-tv-leds">~211</td><td>Bordas da tela</td><td>Saída 1</td></tr>
           <tr><td>2 · Tábua de cima (junto ao teto)</td><td>5,00 m</td><td>300</td><td>Topo da imagem</td><td>Saída 2</td></tr>
-          <tr><td>3 · Rodapé</td><td>Sem rack: 5,00 m · Com rack: 2 × 1,40 m</td><td>300 · 168</td><td>Faixa de baixo da imagem</td><td>Saída 3</td></tr>
+          <tr><td>3 · Rodapé</td><td><span class="only-com">2 × 1,40 m (um de cada lado do rack)</span><span class="only-sem">5,00 m inteiro</span></td><td><span class="only-com">168</span><span class="only-sem">300</span></td><td>Faixa de baixo da imagem</td><td>Saída 3</td></tr>
           <tr><td>4 · Cantos esquerdo e direito</td><td>2 × 2,58 m</td><td>2 × 155</td><td>Laterais da imagem</td><td>Saída 4 (as duas em sequência; o fio passa por dentro da tábua de cima)</td></tr>
-          <tr><td>5 · Embaixo do rack (só com rack)</td><td>~2,10 m, no recuo da base</td><td>~126</td><td>Faixa de baixo da imagem</td><td>Saída 1, depois da TV</td></tr>
-          <tr class="total"><td>Total</td><td id="zt-total-len">~18,6 m</td><td id="zt-total-leds">~1.120</td><td colspan="2">Com ou sem rack o total fica quase igual. 4 rolos de 5 m ficam justos; o ideal é comprar 5.</td></tr>
+          <tr class="dim-sem"><td>5 · Embaixo do rack (só com rack)</td><td>~2,10 m, no recuo da base</td><td>~126</td><td>Faixa de baixo da imagem</td><td>Saída 1, depois da TV</td></tr>
+          <tr class="total"><td>Total <span class="only-com">com rack</span><span class="only-sem">sem rack</span></td><td id="zt-total-len">~18,6 m</td><td id="zt-total-leds">~1.120</td><td colspan="2">Com ou sem rack o total fica quase igual. 4 rolos de 5 m ficam justos; o ideal é comprar 5.</td></tr>
         </tbody>
       </table>
       <p class="muted small">Os comprimentos são estimativas. A zona 1 só pode ser medida com a TV em mãos. Cada saída fica com no máximo ~340 LEDs, o que permite cerca de 95 atualizações por segundo, acima dos 60 quadros do vídeo.</p>
@@ -734,8 +768,8 @@
         <h3>Calculadora de LEDs e potência</h3>
         <p class="muted">Ajuste os comprimentos depois de medir. O consumo por metro deve ser conferido na ficha técnica da fita comprada.</p>
         <div class="filters" id="pc-rack" style="margin-bottom:.8rem">
-          <button class="chip active" data-r="com">Com rack</button>
-          <button class="chip" data-r="sem">Sem rack</button>
+          <button class="chip" data-rack-set="com">Com rack</button>
+          <button class="chip" data-rack-set="sem">Sem rack</button>
         </div>
         <div class="calc-grid" id="power-calc">
           <label>Atrás da TV (m)<input type="number" step="0.01" min="0" value="3.52" data-z="tv"></label>
@@ -758,6 +792,63 @@
 
     <div class="reveal">
       <h3>Esquema de ligação</h3>
+      <p class="muted">Cada fonte alimenta dois trechos de fita, cada um com seu fusível. O controlador só manda os dados (linhas tracejadas) e divide o negativo (GND) com as duas fontes. O desenho muda com o botão com rack / sem rack.</p>
+      <div class="flow wiring">
+      <svg viewBox="0 0 1100 440" class="flow-svg wiring-svg" role="img" aria-label="Esquema de ligação das fontes, fusíveis, controlador e fitas">
+        <!-- 127/220 V: tomada → fontes -->
+        <path class="wire ac" d="M130 208 H160 V82 H190"/>
+        <path class="wire ac" d="M160 208 V298 H190"/>
+        <!-- GND comum: fontes e controlador interligados -->
+        <path class="wire gnd" d="M240 114 V160 H176 V410 H1020 V210"/>
+        <path class="wire gnd" d="M240 330 V410"/>
+        <!-- +12 V: fonte → fusível → início do trecho -->
+        <path class="wire v12" d="M360 82 H390 V55 H420"/>
+        <path class="wire v12" d="M390 82 V125 H420"/>
+        <path class="wire v12" d="M360 298 H390 V275 H420"/>
+        <path class="wire v12" d="M390 298 V345 H420"/>
+        <path class="wire v12" d="M510 55 H600"/>
+        <path class="wire v12" d="M510 125 H600"/>
+        <path class="wire v12" d="M510 275 H600"/>
+        <path class="wire v12" d="M510 345 H600"/>
+        <!-- dados: controlador → cada saída -->
+        <path class="wire data" d="M950 160 H935 V55 H900"/>
+        <path class="wire data" d="M950 170 H922 V125 H900"/>
+        <path class="wire data" d="M950 192 H922 V275 H900"/>
+        <path class="wire data" d="M950 202 H935 V345 H900"/>
+        <!-- rede -->
+        <path class="wire net" d="M1020 80 V150"/>
+
+        <g class="node"><rect x="20" y="180" width="110" height="56" rx="10"/><text x="75" y="204">Tomada</text><text x="75" y="222" class="sub">127/220 V · DPS</text></g>
+        <g class="node hl"><rect x="190" y="50" width="170" height="64" rx="10"/><text x="275" y="73">Fonte A</text><text x="275" y="90" class="sub">LRS-200-12 · 12 V · 17 A</text><text x="275" y="105" class="sub">TV, rack e cantos</text></g>
+        <g class="node hl"><rect x="190" y="266" width="170" height="64" rx="10"/><text x="275" y="289">Fonte B</text><text x="275" y="306" class="sub">LRS-200-12 · 12 V · 17 A</text><text x="275" y="321" class="sub">tábua de cima e rodapé</text></g>
+        <g class="node fuse"><rect x="420" y="42" width="90" height="26" rx="6"/><text x="465" y="59" class="sub">fusível 10 A</text></g>
+        <g class="node fuse"><rect x="420" y="112" width="90" height="26" rx="6"/><text x="465" y="129" class="sub">fusível 10 A</text></g>
+        <g class="node fuse"><rect x="420" y="262" width="90" height="26" rx="6"/><text x="465" y="279" class="sub">fusível 7,5 A</text></g>
+        <g class="node fuse"><rect x="420" y="332" width="90" height="26" rx="6"/><text x="465" y="349" class="sub">fusível 7,5 A</text></g>
+
+        <g class="node led"><rect x="600" y="30" width="300" height="50" rx="10"/><text x="750" y="52">Saída 1 · fita da TV (~211)</text>
+          <text x="750" y="69" class="sub only-com">depois segue para a fita do rack (~126)</text><text x="750" y="69" class="sub only-sem">sem rack: só a fita da TV</text></g>
+        <g class="node led"><rect x="600" y="100" width="300" height="50" rx="10"/><text x="750" y="122">Saída 4 · cantos (~310)</text><text x="750" y="139" class="sub">esquerdo, depois o direito</text></g>
+        <g class="node led"><rect x="600" y="250" width="300" height="50" rx="10"/><text x="750" y="272">Saída 2 · tábua de cima (300)</text><text x="750" y="289" class="sub">5,00 m junto ao teto</text></g>
+        <g class="node led"><rect x="600" y="320" width="300" height="50" rx="10"/><text x="750" y="342">Saída 3 · rodapé</text>
+          <text x="750" y="359" class="sub only-com">2 × 1,40 m · 168 LEDs</text><text x="750" y="359" class="sub only-sem">5,00 m inteiro · 300 LEDs</text></g>
+
+        <g class="node"><rect x="950" y="30" width="140" height="50" rx="10"/><text x="1020" y="52">Switch de rede</text><text x="1020" y="69" class="sub">vem do Raspberry Pi</text></g>
+        <g class="node hl"><rect x="950" y="150" width="140" height="60" rx="10"/><text x="1020" y="174">Controlador</text><text x="1020" y="190" class="sub">WLED · 4 saídas</text><text x="1020" y="203" class="sub">energia da fonte A</text></g>
+        <text x="600" y="402" class="sub">GND comum (negativo das duas fontes e do controlador)</text>
+        <text x="750" y="20" class="sub">+12 V entra no início de cada trecho e também na outra ponta</text>
+      </svg>
+      <p class="scroll-hint">↔ Arraste o desenho para o lado para ver tudo.</p>
+      <div class="legend">
+        <span><i class="lg ac"></i>127/220 V (eletricista)</span>
+        <span><i class="lg v12"></i>+12 V (positivo)</span>
+        <span><i class="lg gnd"></i>GND (negativo comum)</span>
+        <span><i class="lg data"></i>Dados das luzes</span>
+        <span><i class="lg net"></i>Rede (Ethernet)</span>
+      </div>
+      </div>
+      <details class="more">
+        <summary>Ver o esquema em texto (para o eletricista)</summary>
       <pre class="diagram">
   TOMADA ─┬─► Fonte A · Mean Well LRS-200-12 (12 V · 17 A)
           │      V+ ─┬─ fusível 10 A ──► Saída 1: TV (~211) → rack (~126, só com rack)
@@ -777,7 +868,8 @@
 
   Fita WS2815: V+ · DI (dados) · BI (dados reserva) · GND
   No início de cada trecho, ligue BI ao GND. Nas emendas, ligue DO→DI e BO→BI.</pre>
-      <p class="muted small">Cada saída fica com no máximo ~340 LEDs, o que permite cerca de 95 atualizações por segundo.</p>
+      </details>
+      <p class="muted small">Cada saída fica com no máximo ~340 LEDs, o que permite cerca de 95 atualizações por segundo. Cada fita tem 4 contatos: V+ (12 V), DI (dados), BI (dados reserva) e GND; no início de cada trecho, o BI vai no GND.</p>
     </div>
   </section>
 
@@ -801,7 +893,7 @@
           <li>Cortina blackout nas duas janelas.</li>
         </ul>
       </article>
-      <article class="card reveal">
+      <article class="card reveal opt-com">
         <h3>Com rack</h3>
         <ul class="list">
           <li>Eletroduto de 32 mm (40 mm se couber) da caixa atrás da TV até a caixa atrás do rack: 2 HDMI (splitter → TV e TV → soundbar), energia e dados da TV.</li>
@@ -810,7 +902,7 @@
           <li>Rodapé em dois pedaços (1,40 m de cada lado), com tampinha de acabamento nas pontas.</li>
         </ul>
       </article>
-      <article class="card reveal">
+      <article class="card reveal opt-sem">
         <h3>Sem rack (nicho atrás da TV)</h3>
         <ul class="list">
           <li>Nicho embutido atrás da TV, uns 40 × 30 × 8 cm, com tomadas e ventilação, para Fire TV, Pi, captura, splitter, switches, controlador e fontes.</li>
@@ -833,17 +925,18 @@
 
     <div class="shop-toolbar reveal">
       <div class="filters" id="shop-version">
-        <button class="chip active" data-v="rack">Com rack</button>
-        <button class="chip" data-v="semrack">Sem rack</button>
+        <button class="chip" data-rack-set="com">Com rack</button>
+        <button class="chip" data-rack-set="sem">Sem rack</button>
       </div>
       <div class="filters" id="shop-filters">
         <button class="chip active" data-f="all">Todos</button>
         <button class="chip" data-f="essencial">Essencial</button>
         <button class="chip" data-f="recomendado">Recomendado</button>
         <button class="chip" data-f="opcional">Opcional</button>
+        <button class="chip" data-f="falta">Só o que falta</button>
       </div>
       <div class="shop-total">
-        <span>Estimativa (itens visíveis)</span>
+        <span id="shop-total-label">Estimativa (itens visíveis)</span>
         <strong id="shop-total">—</strong>
         <small id="shop-progress">0 de 0 comprados</small>
       </div>
@@ -869,7 +962,7 @@
       <h2>Configuração de software</h2>
       <p>Valores de partida. O ajuste fino é feito vendo conteúdo real na sala escura.</p>
     </div>
-    <div class="audio-guide reveal">
+    <div class="audio-guide reveal" id="audio">
       <h3>Guia de áudio: Stremio, Fire TV e JBL Bar 5.1 Surround</h3>
       <p class="muted">Dados da ficha da barra (modelo Bar 5.1 CNTR + Bar 5.1 SUB): formatos MP3, WAV e Dolby Digital; ligação com a TV por <b>HDMI ARC</b> (não eARC); vem com suporte de parede.</p>
 
@@ -979,13 +1072,16 @@
     <div class="section-head reveal">
       <span class="num">10</span>
       <h2>Pendências</h2>
-      <p>Pontos em aberto antes da compra e da obra.</p>
+      <p>Pontos em aberto antes da compra e da obra. Marque o que já foi resolvido; a marcação fica salva neste navegador.</p>
     </div>
-    <ul class="pending reveal">
-      <li><b>Medidas reais da TV S85H 55"</b> e do suporte, para cortar a fita da zona 1.</li>
-      <li><b>Com rack ou sem rack.</b> Sem rack, decidir onde ficam o PS5 e os aparelhos (nicho atrás da TV, móvel lateral ou outro cômodo).</li>
-      <li><b>Disponibilidade no Brasil</b> do splitter com redução de resolução e do controlador com Ethernet. Os dois provavelmente serão importados.</li>
-      <li><b>Sinal do Deco X60 da sala.</b> Testar a velocidade no lugar do rack. Filmes 4K pesados do Stremio pedem uma conexão estável.</li>
+    <p class="pending-count reveal" id="pending-count"></p>
+    <ul class="pending reveal" id="pending">
+      <li data-id="rack"><b>Com rack ou sem rack.</b> Sem rack, decidir onde ficam o PS5 e os aparelhos (nicho atrás da TV, móvel lateral ou outro cômodo). <a href="#sala3d">Ver as opções</a></li>
+      <li data-id="tv"><b>Medidas reais da TV S85H 55"</b> e do suporte, para cortar a fita da zona 1. <a href="#zonas">Ver as zonas</a></li>
+      <li data-id="import"><b>Disponibilidade no Brasil</b> do splitter com redução de resolução (ex.: ezcoo EZ-SP12H2) e do controlador Gledopto com Ethernet. Os dois provavelmente serão importados. <a href="#compras">Ver na lista</a></li>
+      <li data-id="wifi"><b>Sinal do Deco X60 da sala.</b> Testar a velocidade no lugar dos aparelhos. Filmes 4K pesados do Stremio pedem uma conexão estável (pelo menos 25 Mbps).</li>
+      <li data-id="teste"><b>Peça de teste da ripa.</b> Montar 50 cm (tábua + cantoneira + fita) e testar à noite antes de fazer a parede toda. <a href="#ripa">Ver a ripa</a></li>
+      <li data-id="precos"><b>Conferir os preços</b> da lista de compras nas lojas. Os valores do site são estimativas. <a href="#compras">Ver na lista</a></li>
     </ul>
   </section>
 
@@ -994,18 +1090,18 @@
     <p class="muted small">Baseado no tutorial de Chris Maher (SignalRGB + Soft Ambiance) e adaptado para fontes externas com HyperHDR.</p>
   </footer>
 
-  <script src="assets/js/scenes.js?v=202611271945"></script>
-  <script src="assets/js/sim.js?v=202611271945"></script>
-  <script src="assets/js/ripacalc.js?v=202611271945"></script>
-  <script src="assets/js/main.js?v=202611271945"></script>
+  <script src="assets/js/scenes.js?v=202611302200"></script>
+  <script src="assets/js/sim.js?v=202611302200"></script>
+  <script src="assets/js/ripacalc.js?v=202611302200"></script>
+  <script src="assets/js/main.js?v=202611302200"></script>
   <script type="importmap">
     { "imports": {
       "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
       "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
     } }
   </script>
-  <script type="module" src="assets/js/room3d.js?v=202611271945"></script>
-  <script type="module" src="assets/js/ripa3d.js?v=202611271945"></script>
+  <script type="module" src="assets/js/room3d.js?v=202611302200"></script>
+  <script type="module" src="assets/js/ripa3d.js?v=202611302200"></script>
 </body>
 </html>
 

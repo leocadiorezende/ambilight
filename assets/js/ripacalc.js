@@ -79,6 +79,9 @@
     let ex, ey;
     if (!visible) { const s = c / odz; ex = X(P + odx * s); ey = Y(g); }
     else { ex = X(P + odx * k * 2); ey = Y(zL + odz * k * 2); }
+    // rótulo da zona: logo abaixo da faixa laranja, sem cruzar as linhas
+    const zoneTh = (370 - X(P)) * dz / dx;
+    const zoneY = Math.min(215, Y(zL) + zoneTh + 12);
 
     svg.innerHTML = `
       <defs><clipPath id="rc-clip"><rect x="0" y="0" width="380" height="240"/></clipPath></defs>
@@ -97,9 +100,9 @@
       <text x="${OX + 4}" y="${OY - 10}" class="rc-t l">parede da TV</text>
       <text x="${OX - 8}" y="${OY + 110}" class="rc-t" transform="rotate(-90 ${OX - 8} ${OY + 110})">${T.side}</text>
       <text x="${X(w / 2)}" y="${Y(g + t) + 14}" class="rc-t">tábua ${num(w)} cm</text>
-      <text x="${X(w) + 8}" y="${Y(g / 2) + 3}" class="rc-t l">fenda ${num(g)} cm</text>
-      <text x="${X(P) + 10}" y="${Y(zL) + 4}" class="rc-t l led">fita (${num(c, 1)} cm da tábua)</text>
-      <text x="370" y="${Y(zL) + 40}" class="rc-t r zone">zona onde dá para ver a fita</text>
+      <text x="250" y="${OY + (zL * S) / 2 + 3}" class="rc-t l">fenda ${num(g, g % 1 ? 1 : 0)} cm</text>
+      <text x="${X(P) + 10}" y="${Math.max(OY + 11, Y(zL) - 6)}" class="rc-t l led">fita (${num(c, 1)} cm da tábua)</text>
+      <text x="370" y="${zoneY}" class="rc-t r zone">↑ zona onde dá para ver a fita</text>
       <text x="370" y="232" class="rc-t r">${visible ? "a linha vermelha passa pela fenda: este observador VÊ a fita" : "a linha verde bate na tábua: este observador NÃO vê a fita"}</text>`;
 
     $("#rc-min").textContent = `${num(dmin(T.worst), 0)} cm`;
@@ -110,13 +113,19 @@
     window.dispatchEvent(new CustomEvent("ripachange", { detail: { ...state } }));
   };
 
+  // a fita precisa ficar dentro da fenda: no máximo a 0,5 cm da parede da TV
+  const clampC = () => {
+    const el = $("#rc-c"), max = Math.min(4, state.g - 0.5);
+    el.max = String(max);
+    if (state.c > max) { state.c = max; el.value = String(max); $("#rc-c-out").textContent = `${num(max, 1)} cm`; }
+  };
   const bind = (id, key, outFmt) => {
     const el = $(id), out = $(id + "-out");
-    el.addEventListener("input", () => { state[key] = +el.value; out.textContent = outFmt(+el.value); draw(); });
+    el.addEventListener("input", () => { state[key] = +el.value; out.textContent = outFmt(+el.value); clampC(); draw(); });
     out.textContent = outFmt(+el.value);
   };
   bind("#rc-w", "w", (v) => `${num(v)} cm`);
-  bind("#rc-g", "g", (v) => `${num(v)} cm`);
+  bind("#rc-g", "g", (v) => `${num(v, v % 1 ? 1 : 0)} cm`);
   bind("#rc-c", "c", (v) => `${num(v, 1)} cm`);
 
   const fillObs = () => {

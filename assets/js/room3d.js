@@ -94,7 +94,7 @@ function init() {
   const sbBar = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.06, 0.10), lam("#1d1e22")); wallBar.add(sbBar);
   const sbArm = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.16, 0.02), lam("#2b2d33")); wallBar.add(sbArm);
   const sub = box(0.30, 0.42, 0.35, 1.05, 0.21, 0.25, lam("#18191d"));   // subwoofer
-  let hasRack = true;
+  let hasRack = Ambi.rack ? Ambi.rack() : true;
   function placeRack() {
     rackGrp.visible = hasRack; wallBar.visible = !hasRack;
     const bottom = 1.1 - TV.h / 2;
@@ -195,13 +195,14 @@ function init() {
   $$("#r3-views .chip").forEach((c) => c.addEventListener("click", () => { $$("#r3-views .chip").forEach((x) => x.classList.toggle("active", x === c)); setView(c.dataset.v); }));
   $("#r3-strips").addEventListener("change", (e) => { showStrips = e.target.checked; syncStrips(); });
   $("#r3-door").addEventListener("change", (e) => (doorTarget = e.target.checked ? 1 : 0));
+  // a caixa "Com rack" é ligada ao seletor geral do site (assets/js/state.js e main.js)
   const rackInput = $('#r3-layers input[data-l="rack"]');
-  $("#r3-rack").addEventListener("change", (e) => {
-    hasRack = e.target.checked; placeRack();
+  const syncRack = () => {
+    placeRack();
     rackInput.disabled = !hasRack; rackInput.closest("label").classList.toggle("off", !hasRack);
     syncStrips();
-  });
-  rackInput.disabled = false;
+  };
+  window.addEventListener("rackchange", (e) => { hasRack = e.detail.com; syncRack(); });
   $("#r3-slow").addEventListener("change", (e) => (slow = e.target.checked));
   $("#r3-extra").addEventListener("input", (e) => { extra = e.target.value / 100; $("#r3-extra-out").textContent = e.target.value + "%"; });
   const sc = $("#r3-scenes");
@@ -322,7 +323,7 @@ function init() {
     // objetos iluminados pela cor média
     const col = (c) => new THREE.Color().setRGB(gam(c[0]) / 255, gam(c[1]) / 255, gam(c[2]) / 255, THREE.SRGBColorSpace);
     pTv.color.copy(col(L.all)); pTv.intensity = (layers.halo ? 0.6 : 0) + (layers.moldura ? 0.8 * ex : 0);
-    pFloor.color.copy(col(bc)); pFloor.intensity = layers.rack ? 0.8 * ex : 0;
+    pFloor.color.copy(col(bc)); pFloor.intensity = layers.rack && hasRack ? 0.8 * ex : 0;
     pCeil.color.copy(col(tc)); pCeil.intensity = (layers.tetoFrente ? 0.4 * ex : 0) + (layers.tetoTodo ? 1.0 * ex : 0) + (layers.tras ? 0.6 * ex : 0);
     amb.color.copy(col(L.all)); amb.intensity = 0.04 + spill * 3;
   };
@@ -349,5 +350,6 @@ function init() {
   setTv(+($("#tv-size")?.value || 55));
   setView("sofa");
   syncToggles();
+  syncRack();
   host.classList.add("ready");
 }
