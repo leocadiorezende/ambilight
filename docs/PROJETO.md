@@ -92,7 +92,12 @@ TV (eARC) → cabo HDMI → JBL Bar 5.1 Surround (HDMI ARC) → subwoofer sem fi
 
 ## Estado do site (última atualização)
 
-- Todas as seções estão na versão "Parede da TV", com as opções **com rack** e **sem rack** lado a lado (botões em Zonas, Elétrica, Compras; tabelas em Sala 3D e Obra; notas no Passo a passo).
+- Todas as seções estão na versão "Parede da TV", com as opções **com rack** e **sem rack**.
+- **Seletor geral "Ver o projeto: com rack / sem rack"** fixo no canto inferior direito. Ele muda o site inteiro de uma vez (simulador, sala 3D, planta baixa, zonas, calculadora de potência, esquema de ligação, obra e compras) e fica salvo no navegador. Os botões com rack / sem rack de cada seção usam o mesmo estado. Nenhuma alternativa foi removida: nas tabelas e cartões, a opção não escolhida só fica apagada.
+- Planta baixa atualizada para a versão "Parede da TV" (sem colunas nem moldura de teto), com rack ou sem rack.
+- Esquema de ligação em desenho (fontes, fusíveis, saídas, GND comum, dados), com o texto para o eletricista num item que abre.
+- Lista de compras: filtro "Só o que falta" (mostra quanto falta gastar), unidade de cada quantidade e preço por unidade.
+- Pendências com caixa para marcar como resolvida (salva no navegador) e link para a seção de cada uma.
 - Estimativa da lista de compras (sem TV e som, preços não conferidos): **com rack R$ 4.940 – 11.190**; **sem rack R$ 5.240 – 12.120**.
 - Calculadora de potência: com rack, fonte A ~155 W e fonte B ~112 W; sem rack, A ~125 W e B ~144 W (2 × LRS-200-12, dentro de 80%).
 
@@ -113,7 +118,8 @@ Site estático, sem build. Publicado pelo GitHub Pages a partir da branch `site-
 |---|---|
 | `index.html` | Todas as seções |
 | `assets/css/style.css` | Visual escuro "tecnológico", animações, versão para impressão |
-| `assets/js/main.js` | Menu, calculadoras (ângulo, potência), zonas, lista de compras (array `shop`), passo a passo (array `steps`) |
+| `assets/js/state.js` | Estado com rack / sem rack (`Ambi.rack()`, `Ambi.setRack()`), salvo no navegador; carregado no `<head>` |
+| `assets/js/main.js` | Menu, seletor de rack, calculadoras (ângulo, potência), zonas, lista de compras (array `shop`), pendências, passo a passo (array `steps`) |
 | `assets/js/scenes.js` | Cenas de vídeo de exemplo e leitura das bordas (`window.Ambi`) |
 | `assets/js/sim.js` | Simulador 2D da sala (vista do sofá) |
 | `assets/js/room3d.js` | Sala em 3D (Three.js via CDN, ES module) |
@@ -128,3 +134,4 @@ Seções: Início · Visão geral · Simulador · Sala 3D · A ripa · A sala ·
 - Os módulos ES (`room3d.js`, `ripa3d.js`) não carregam por `file://`; para testar localmente, servir por HTTP.
 - Testes visuais: Playwright com Chromium headless (`--use-angle=swiftshader` para WebGL). Na sandbox, `/tmp` é apagado entre comandos: instalar e rodar no mesmo comando.
 - O evento `tvchange` (tamanho da TV) e `ripachange` (medidas da ripa) sincronizam desenhos e simulações.
+- O evento `rackchange` avisa a troca entre com rack e sem rack. No HTML, use `class="only-com"` / `class="only-sem"` para mostrar algo só numa versão, e `opt-com` / `opt-sem` para deixar a outra opção visível, porém apagada. Botões com `data-rack-set="com|sem"` e caixas com `class="rack-check"` já ficam ligados ao estado.

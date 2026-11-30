@@ -49,7 +49,7 @@
     mega: ["halo", "moldura", "rack", "tetoFrente", "tetoTodo", "laterais"],
     exagero: ["halo", "moldura", "rack", "tetoFrente", "tetoTodo", "laterais", "tras"]
   };
-  let extra = 0.6, slow = false, hasRack = true;
+  let extra = 0.6, slow = false, hasRack = Ambi.rack ? Ambi.rack() : true;
 
   const $ = (q) => document.querySelector(q);
   const $$ = (q) => [...document.querySelectorAll(q)];
@@ -70,7 +70,8 @@
   $("#sim-slow").addEventListener("change", (e) => (slow = e.target.checked));
   const rackIn = $('#sim-layers input[data-l="rack"]');
   const syncRack = () => { rackIn.disabled = !hasRack; rackIn.closest("label").classList.toggle("off", !hasRack); };
-  $("#sim-rack").addEventListener("change", (e) => { hasRack = e.target.checked; syncRack(); });
+  // a caixa "Com rack" é ligada ao seletor geral do site (assets/js/state.js e main.js)
+  window.addEventListener("rackchange", (e) => { hasRack = e.detail.com; syncRack(); });
   syncRack();
   const chips = $("#sim-scenes");
   chips.innerHTML = '<button class="chip active" data-s="auto">Automático</button>' +
@@ -246,17 +247,19 @@
   /* ---------- loop ---------- */
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const loop = (now) => {
+    if (!running) return;
     const f = player.tick(now);
     $("#sim-scene").textContent = f.name;
     render(follow(f.colors, slow));
     if (!reduce) requestAnimationFrame(loop);
   };
 
-  // só anima quando o simulador está visível na tela
+  // só anima enquanto o simulador está visível na tela
   let running = false;
   new IntersectionObserver((es) => {
     es.forEach((e) => {
-      if (e.isIntersecting && !running) { running = true; requestAnimationFrame(loop); }
+      const was = running; running = e.isIntersecting;
+      if (running && !was) requestAnimationFrame(loop);
     });
   }).observe(cv);
 })();
